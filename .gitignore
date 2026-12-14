@@ -17,3 +17,6 @@ apm_modules/
 
 # Certificates and keys
 *.pem
+
+._*
+.DS_Store

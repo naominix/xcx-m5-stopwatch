@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>M5Stack StopWatch Tilt Test</title>
+<style>
+  body { font-family: sans-serif; margin: 2rem; }
+  .value { font-size: 2rem; font-variant-numeric: tabular-nums; }
+  button { font-size: 1rem; padding: 0.5rem 1rem; margin-right: 0.5rem; }
+  #log { white-space: pre-wrap; color: #555; margin-top: 1rem; }
+</style>
+</head>
+<body>
+<h1>M5Stack StopWatch 傾きテスト</h1>
+<p>Chromeで開いて「接続」を押し、<b>M5StopWatch-Tilt</b> を選んでください。</p>
+<button id="connect">接続</button>
+<button id="calibrate">今の姿勢を水平にする</button>
+<button id="vibrate">振動テスト</button>
+<p>前後の傾き: <span class="value" id="pitch">-</span> 度</p>
+<p>左右の傾き: <span class="value" id="roll">-</span> 度</p>
+<p>ボタンA: <span class="value" id="btnA">-</span> / ボタンB: <span class="value" id="btnB">-</span></p>
+<p>加速度: <span class="value" id="accel">-</span></p>
+<p>バッテリー: <span class="value" id="battery">-</span></p>
+<div id="log"></div>
+<script>
+// Inlined so the page also works from file:// (module imports are
+// blocked there) -- keep in sync with extension/m5stackStopWatch.mjs.
+const decodeStatePacket = view => {
+    if (!view || view.byteLength < 14 || view.getUint8(0) !== 1) return null;
+    const flags = view.getUint8(1);
+    const battery = view.getUint8(6);
+    return {
+        buttonA: Boolean(flags & 0x01),
+        buttonB: Boolean(flags & 0x02),
+        pitch: view.getInt16(2, true) / 10,
+        roll: view.getInt16(4, true) / 10,
+        battery: battery === 255 ? -1 : battery,
+        sequence: view.getUint8(7),
+        accelX: view.getInt16(8, true) / 1000,
+        accelY: view.getInt16(10, true) / 1000,
+        accelZ: view.getInt16(12, true) / 1000
+    };
+};
+
+const SERVICE = '9f2a0001-4c1d-4b6a-9c2e-5d8f0a1b2c3d';
+const STATE = '9f2a0002-4c1d-4b6a-9c2e-5d8f0a1b2c3d';
+const COMMAND = '9f2a0003-4c1d-4b6a-9c2e-5d8f0a1b2c3d';
+let commandChar = null;
+const log = msg => { document.getElementById('log').textContent += msg + '\n'; };
+
+document.getElementById('connect').addEventListener('click', async () => {
+    try {
+        if (!navigator.bluetooth) {
+            log('この開き方ではWeb Bluetoothが使えません。http://localhost:8000/test.html で開いてください');
+            return;
+        }
+        const device = await navigator.bluetooth.requestDevice({
+            filters: [{services: [SERVICE]}]
+        });
+        device.addEventListener('gattserverdisconnected', () => log('切断されました'));
+        const server = await device.gatt.connect();
+        const service = await server.getPrimaryService(SERVICE);
+        const stateChar = await service.getCharacteristic(STATE);
+        commandChar = await service.getCharacteristic(COMMAND);
+        stateChar.addEventListener('characteristicvaluechanged', event => {
+            const s = decodeStatePacket(event.target.value);
+            if (!s) return;
+            document.getElementById('pitch').textContent = s.pitch.toFixed(1);
+            document.getElementById('roll').textContent = s.roll.toFixed(1);
+            document.getElementById('btnA').textContent = s.buttonA ? '押下' : '-';
+            document.getElementById('btnB').textContent = s.buttonB ? '押下' : '-';
+            document.getElementById('accel').textContent =
+                `x ${s.accelX.toFixed(2)} / y ${s.accelY.toFixed(2)} / z ${s.accelZ.toFixed(2)} g`;
+            document.getElementById('battery').textContent =
+                s.battery < 0 ? '不明' : s.battery + '%';
+        });
+        await stateChar.startNotifications();
+        log('接続しました: ' + device.name);
+    } catch (e) {
+        log('エラー: ' + e.message);
+    }
+});
+
+const send = async bytes => {
+    if (!commandChar) { log('先に接続してください'); return; }
+    await commandChar.writeValueWithoutResponse(new Uint8Array(bytes));
+};
+document.getElementById('calibrate').addEventListener('click', () => send([0x02]));
+document.getElementById('vibrate').addEventListener('click', () => send([0x01, 200, 0, 200]));
+</script>
+</body>
+</html>

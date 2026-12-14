@@ -1,0 +1,50 @@
+{
+  "en": {
+    "m5StopWatch.name": "M5 StopWatch",
+    "m5StopWatch.connect": "connect to StopWatch",
+    "m5StopWatch.disconnect": "disconnect from StopWatch",
+    "m5StopWatch.isConnected": "connected to StopWatch?",
+    "m5StopWatch.pitch": "pitch (degrees)",
+    "m5StopWatch.roll": "roll (degrees)",
+    "m5StopWatch.buttonA": "button A pressed?",
+    "m5StopWatch.buttonB": "button B pressed?",
+    "m5StopWatch.calibrate": "set current posture as level",
+    "m5StopWatch.vibrate": "vibrate for [MS] ms",
+    "m5StopWatch.battery": "battery (%)",
+    "m5StopWatch.accelX": "acceleration X (g)",
+    "m5StopWatch.accelY": "acceleration Y (g)",
+    "m5StopWatch.accelZ": "acceleration Z (g)"
+  },
+  "ja": {
+    "m5StopWatch.name": "M5 StopWatch",
+    "m5StopWatch.connect": "StopWatchに接続する",
+    "m5StopWatch.disconnect": "StopWatchとの接続を切る",
+    "m5StopWatch.isConnected": "StopWatchに接続している",
+    "m5StopWatch.pitch": "前後の傾き（度）",
+    "m5StopWatch.roll": "左右の傾き（度）",
+    "m5StopWatch.buttonA": "ボタンAが押されている",
+    "m5StopWatch.buttonB": "ボタンBが押されている",
+    "m5StopWatch.calibrate": "今の姿勢を水平にする",
+    "m5StopWatch.vibrate": "[MS] ミリ秒振動する",
+    "m5StopWatch.battery": "バッテリー残量（%）",
+    "m5StopWatch.accelX": "加速度X（g）",
+    "m5StopWatch.accelY": "加速度Y（g）",
+    "m5StopWatch.accelZ": "加速度Z（g）"
+  },
+  "ja-Hira": {
+    "m5StopWatch.name": "M5 StopWatch",
+    "m5StopWatch.connect": "StopWatchにせつぞくする",
+    "m5StopWatch.disconnect": "StopWatchとのせつぞくをきる",
+    "m5StopWatch.isConnected": "StopWatchにせつぞくしている",
+    "m5StopWatch.pitch": "ぜんごのかたむき（ど）",
+    "m5StopWatch.roll": "さゆうのかたむき（ど）",
+    "m5StopWatch.buttonA": "ボタンAがおされている",
+    "m5StopWatch.buttonB": "ボタンBがおされている",
+    "m5StopWatch.calibrate": "いまのしせいをすいへいにする",
+    "m5StopWatch.vibrate": "[MS] ミリびょうしんどうする",
+    "m5StopWatch.battery": "バッテリーざんりょう（%）",
+    "m5StopWatch.accelX": "かそくどX（g）",
+    "m5StopWatch.accelY": "かそくどY（g）",
+    "m5StopWatch.accelZ": "かそくどZ（g）"
+  }
+}

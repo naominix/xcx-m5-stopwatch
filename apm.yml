@@ -1,0 +1,9 @@
+name: xcx-m5-stopwatch
+version: 1.0.0
+description: APM project for xcx-m5-stopwatch
+dependencies:
+  apm:
+  - xcratch/xcratch-skills
+  mcp: []
+includes: auto
+scripts: {}

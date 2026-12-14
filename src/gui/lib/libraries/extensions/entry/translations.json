@@ -1,0 +1,14 @@
+{
+  "en": {
+    "m5StopWatch.entry.name": "M5 StopWatch",
+    "m5StopWatch.entry.description": "Use an M5Stack StopWatch as a tilt controller over Bluetooth"
+  },
+  "ja": {
+    "m5StopWatch.entry.name": "M5 StopWatch",
+    "m5StopWatch.entry.description": "M5Stack StopWatchを傾きコントローラーとして使う"
+  },
+  "ja-Hira": {
+    "m5StopWatch.entry.name": "M5 StopWatch",
+    "m5StopWatch.entry.description": "M5Stack StopWatchをかたむきコントローラーとしてつかう"
+  }
+}

@@ -43,3 +43,35 @@ describe("decodeStatePacket", () => {
         expect(decodeStatePacket(new DataView(new ArrayBuffer(4)))).toBeNull();
     });
 });
+
+describe("connection (status) button", () => {
+    test("registers as a peripheral and shows the status button", () => {
+        const runtime = {
+            formatMessage: msg => msg.default,
+            registerPeripheralExtension: jest.fn()
+        };
+        const block = new blockClass(runtime);
+        expect(runtime.registerPeripheralExtension)
+            .toHaveBeenCalledWith("m5StopWatch", block);
+        expect(block.getInfo().showStatusButton).toBe(true);
+    });
+
+    test("scan picks a device and asks the runtime to connect", async () => {
+        const runtime = {
+            formatMessage: msg => msg.default,
+            registerPeripheralExtension: jest.fn(),
+            connectPeripheral: jest.fn()
+        };
+        const device = {id: "dev1", addEventListener: jest.fn()};
+        global.navigator = {bluetooth: {
+            requestDevice: jest.fn().mockResolvedValue(device)
+        }};
+        const block = new blockClass(runtime);
+        block.scan();
+        await Promise.resolve();
+        await Promise.resolve();
+        expect(global.navigator.bluetooth.requestDevice).toHaveBeenCalled();
+        expect(runtime.connectPeripheral).toHaveBeenCalledWith("m5StopWatch", "dev1");
+        delete global.navigator;
+    });
+});

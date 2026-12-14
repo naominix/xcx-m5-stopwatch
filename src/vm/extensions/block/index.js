@@ -97,6 +97,15 @@ class ExtensionBlocks {
         this._device = null;
         this._commandChar = null;
         this._connected = false;
+        this._onDisconnected = this._onDisconnected.bind(this);
+
+        // Register as a peripheral so the editor shows the orange
+        // connection (status) button for this extension, following
+        // the same scan / connect / disconnect event protocol as
+        // the Scratch2Maqueen and iRobot Root extensions.
+        if (runtime && typeof runtime.registerPeripheralExtension === 'function') {
+            runtime.registerPeripheralExtension(EXTENSION_ID, this);
+        }
         this._state = {
             buttonA: false, buttonB: false,
             pitch: 0, roll: 0, battery: -1, sequence: 0,
@@ -111,7 +120,7 @@ class ExtensionBlocks {
             name: ExtensionBlocks.EXTENSION_NAME,
             extensionURL: ExtensionBlocks.extensionURL,
             blockIconURI: blockIcon,
-            showStatusButton: false,
+            showStatusButton: true,
             blocks: [
                 {opcode: 'connect', blockType: BlockType.COMMAND,
                     text: msg('connect', 'connect to StopWatch')},
@@ -148,38 +157,105 @@ class ExtensionBlocks {
         };
     }
 
-    async connect () {
+    _emitPeripheralEvent (name, data) {
+        if (!this.runtime || typeof this.runtime.emit !== 'function') return;
+        const eventName = this.runtime.constructor && this.runtime.constructor[name];
+        if (eventName) this.runtime.emit(eventName, data);
+    }
+
+    /**
+     * Start scanning. Called by the editor's connection button
+     * (via the runtime): pick the device in the browser chooser,
+     * then let the runtime call back connect() with its id.
+     */
+    scan () {
+        if (this._connected) return;
+        if (typeof navigator === 'undefined' || !navigator.bluetooth ||
+                !this.runtime || typeof this.runtime.connectPeripheral !== 'function') {
+            this._emitPeripheralEvent('PERIPHERAL_REQUEST_ERROR', {
+                message: 'Scratch lost connection to',
+                extensionId: EXTENSION_ID
+            });
+            return;
+        }
+        navigator.bluetooth.requestDevice({
+            filters: [{services: [SERVICE_UUID]}]
+        }).then(device => {
+            this._device = device;
+            this._device.addEventListener('gattserverdisconnected', this._onDisconnected);
+            this.runtime.connectPeripheral(EXTENSION_ID, device.id);
+        }).catch(() => {
+            this._emitPeripheralEvent('PERIPHERAL_REQUEST_ERROR', {
+                message: 'Scratch lost connection to',
+                extensionId: EXTENSION_ID
+            });
+        });
+    }
+
+    /**
+     * Connect. Called by the runtime after scan() picked a device,
+     * and by the connect block (which picks the device first).
+     * @param {string} [id] - peripheral id chosen in scan()
+     * @returns {Promise} resolves when connected
+     */
+    async connect (id) {
         if (this._connected) return;
         if (typeof navigator === 'undefined' || !navigator.bluetooth) {
             throw new Error('Web Bluetooth is not available in this browser');
         }
-        this._device = await navigator.bluetooth.requestDevice({
-            filters: [{services: [SERVICE_UUID]}]
-        });
-        this._device.addEventListener('gattserverdisconnected', () => {
+        try {
+            if (!this._device) {
+                this._device = await navigator.bluetooth.requestDevice({
+                    filters: [{services: [SERVICE_UUID]}]
+                });
+                this._device.addEventListener('gattserverdisconnected', this._onDisconnected);
+            }
+            const server = await this._device.gatt.connect();
+            const service = await server.getPrimaryService(SERVICE_UUID);
+            const stateChar = await service.getCharacteristic(STATE_UUID);
+            this._commandChar = await service.getCharacteristic(COMMAND_UUID);
+            stateChar.addEventListener('characteristicvaluechanged', event => {
+                const decoded = decodeStatePacket(event.target.value);
+                if (decoded) this._state = decoded;
+            });
+            await stateChar.startNotifications();
+            this._connected = true;
+            this._emitPeripheralEvent('PERIPHERAL_CONNECTED');
+        } catch (e) {
             this._connected = false;
             this._commandChar = null;
-            this._state.buttonA = false;
-            this._state.buttonB = false;
-        });
-        const server = await this._device.gatt.connect();
-        const service = await server.getPrimaryService(SERVICE_UUID);
-        const stateChar = await service.getCharacteristic(STATE_UUID);
-        this._commandChar = await service.getCharacteristic(COMMAND_UUID);
-        stateChar.addEventListener('characteristicvaluechanged', event => {
-            const decoded = decodeStatePacket(event.target.value);
-            if (decoded) this._state = decoded;
-        });
-        await stateChar.startNotifications();
-        this._connected = true;
+            this._emitPeripheralEvent('PERIPHERAL_REQUEST_ERROR', {
+                message: 'Scratch lost connection to',
+                extensionId: EXTENSION_ID
+            });
+            if (!id) throw e;
+        }
     }
 
     disconnect () {
+        const wasConnected = this._connected;
+        this._connected = false;
+        this._commandChar = null;
+        this._state.buttonA = false;
+        this._state.buttonB = false;
         if (this._device && this._device.gatt && this._device.gatt.connected) {
             this._device.gatt.disconnect();
         }
+        if (wasConnected) {
+            this._emitPeripheralEvent('PERIPHERAL_DISCONNECTED');
+        }
+    }
+
+    _onDisconnected () {
+        if (!this._connected) return;
         this._connected = false;
         this._commandChar = null;
+        this._state.buttonA = false;
+        this._state.buttonB = false;
+        this._emitPeripheralEvent('PERIPHERAL_CONNECTION_LOST_ERROR', {
+            message: 'Scratch lost connection to',
+            extensionId: EXTENSION_ID
+        });
     }
 
     isConnected () { return this._connected; }

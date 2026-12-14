@@ -787,6 +787,15 @@ var ExtensionBlocks = /*#__PURE__*/function () {
     this._device = null;
     this._commandChar = null;
     this._connected = false;
+    this._onDisconnected = this._onDisconnected.bind(this);
+
+    // Register as a peripheral so the editor shows the orange
+    // connection (status) button for this extension, following
+    // the same scan / connect / disconnect event protocol as
+    // the Scratch2Maqueen and iRobot Root extensions.
+    if (runtime && typeof runtime.registerPeripheralExtension === 'function') {
+      runtime.registerPeripheralExtension(EXTENSION_ID, this);
+    }
     this._state = {
       buttonA: false,
       buttonB: false,
@@ -808,7 +817,7 @@ var ExtensionBlocks = /*#__PURE__*/function () {
         name: ExtensionBlocks.EXTENSION_NAME,
         extensionURL: ExtensionBlocks.extensionURL,
         blockIconURI: img,
-        showStatusButton: false,
+        showStatusButton: true,
         blocks: [{
           opcode: 'connect',
           blockType: BlockType.COMMAND,
@@ -872,11 +881,58 @@ var ExtensionBlocks = /*#__PURE__*/function () {
       };
     }
   }, {
+    key: "_emitPeripheralEvent",
+    value: function _emitPeripheralEvent(name, data) {
+      if (!this.runtime || typeof this.runtime.emit !== 'function') return;
+      var eventName = this.runtime.constructor && this.runtime.constructor[name];
+      if (eventName) this.runtime.emit(eventName, data);
+    }
+
+    /**
+     * Start scanning. Called by the editor's connection button
+     * (via the runtime): pick the device in the browser chooser,
+     * then let the runtime call back connect() with its id.
+     */
+  }, {
+    key: "scan",
+    value: function scan() {
+      var _this = this;
+      if (this._connected) return;
+      if (typeof navigator === 'undefined' || !navigator.bluetooth || !this.runtime || typeof this.runtime.connectPeripheral !== 'function') {
+        this._emitPeripheralEvent('PERIPHERAL_REQUEST_ERROR', {
+          message: 'Scratch lost connection to',
+          extensionId: EXTENSION_ID
+        });
+        return;
+      }
+      navigator.bluetooth.requestDevice({
+        filters: [{
+          services: [SERVICE_UUID]
+        }]
+      }).then(function (device) {
+        _this._device = device;
+        _this._device.addEventListener('gattserverdisconnected', _this._onDisconnected);
+        _this.runtime.connectPeripheral(EXTENSION_ID, device.id);
+      }).catch(function () {
+        _this._emitPeripheralEvent('PERIPHERAL_REQUEST_ERROR', {
+          message: 'Scratch lost connection to',
+          extensionId: EXTENSION_ID
+        });
+      });
+    }
+
+    /**
+     * Connect. Called by the runtime after scan() picked a device,
+     * and by the connect block (which picks the device first).
+     * @param {string} [id] - peripheral id chosen in scan()
+     * @returns {Promise} resolves when connected
+     */
+  }, {
     key: "connect",
-    value: function () {
-      var _connect = _asyncToGenerator(/*#__PURE__*/_regeneratorRuntime.mark(function _callee() {
-        var _this = this;
-        var server, service, stateChar;
+    value: (function () {
+      var _connect = _asyncToGenerator(/*#__PURE__*/_regeneratorRuntime.mark(function _callee(id) {
+        var _this2 = this;
+        var server, service, stateChar, _t;
         return _regeneratorRuntime.wrap(function (_context) {
           while (1) switch (_context.prev = _context.next) {
             case 0:
@@ -892,6 +948,11 @@ var ExtensionBlocks = /*#__PURE__*/function () {
               }
               throw new Error('Web Bluetooth is not available in this browser');
             case 2:
+              _context.prev = 2;
+              if (this._device) {
+                _context.next = 4;
+                break;
+              }
               _context.next = 3;
               return navigator.bluetooth.requestDevice({
                 filters: [{
@@ -900,55 +961,87 @@ var ExtensionBlocks = /*#__PURE__*/function () {
               });
             case 3:
               this._device = _context.sent;
-              this._device.addEventListener('gattserverdisconnected', function () {
-                _this._connected = false;
-                _this._commandChar = null;
-                _this._state.buttonA = false;
-                _this._state.buttonB = false;
-              });
-              _context.next = 4;
-              return this._device.gatt.connect();
+              this._device.addEventListener('gattserverdisconnected', this._onDisconnected);
             case 4:
-              server = _context.sent;
               _context.next = 5;
-              return server.getPrimaryService(SERVICE_UUID);
+              return this._device.gatt.connect();
             case 5:
-              service = _context.sent;
+              server = _context.sent;
               _context.next = 6;
-              return service.getCharacteristic(STATE_UUID);
+              return server.getPrimaryService(SERVICE_UUID);
             case 6:
-              stateChar = _context.sent;
+              service = _context.sent;
               _context.next = 7;
-              return service.getCharacteristic(COMMAND_UUID);
+              return service.getCharacteristic(STATE_UUID);
             case 7:
+              stateChar = _context.sent;
+              _context.next = 8;
+              return service.getCharacteristic(COMMAND_UUID);
+            case 8:
               this._commandChar = _context.sent;
               stateChar.addEventListener('characteristicvaluechanged', function (event) {
                 var decoded = decodeStatePacket(event.target.value);
-                if (decoded) _this._state = decoded;
+                if (decoded) _this2._state = decoded;
               });
-              _context.next = 8;
+              _context.next = 9;
               return stateChar.startNotifications();
-            case 8:
-              this._connected = true;
             case 9:
+              this._connected = true;
+              this._emitPeripheralEvent('PERIPHERAL_CONNECTED');
+              _context.next = 11;
+              break;
+            case 10:
+              _context.prev = 10;
+              _t = _context["catch"](2);
+              this._connected = false;
+              this._commandChar = null;
+              this._emitPeripheralEvent('PERIPHERAL_REQUEST_ERROR', {
+                message: 'Scratch lost connection to',
+                extensionId: EXTENSION_ID
+              });
+              if (id) {
+                _context.next = 11;
+                break;
+              }
+              throw _t;
+            case 11:
             case "end":
               return _context.stop();
           }
-        }, _callee, this);
+        }, _callee, this, [[2, 10]]);
       }));
-      function connect() {
+      function connect(_x) {
         return _connect.apply(this, arguments);
       }
       return connect;
-    }()
+    }())
   }, {
     key: "disconnect",
     value: function disconnect() {
+      var wasConnected = this._connected;
+      this._connected = false;
+      this._commandChar = null;
+      this._state.buttonA = false;
+      this._state.buttonB = false;
       if (this._device && this._device.gatt && this._device.gatt.connected) {
         this._device.gatt.disconnect();
       }
+      if (wasConnected) {
+        this._emitPeripheralEvent('PERIPHERAL_DISCONNECTED');
+      }
+    }
+  }, {
+    key: "_onDisconnected",
+    value: function _onDisconnected() {
+      if (!this._connected) return;
       this._connected = false;
       this._commandChar = null;
+      this._state.buttonA = false;
+      this._state.buttonB = false;
+      this._emitPeripheralEvent('PERIPHERAL_CONNECTION_LOST_ERROR', {
+        message: 'Scratch lost connection to',
+        extensionId: EXTENSION_ID
+      });
     }
   }, {
     key: "isConnected",
@@ -1016,7 +1109,7 @@ var ExtensionBlocks = /*#__PURE__*/function () {
           }
         }, _callee2, this);
       }));
-      function _sendCommand(_x) {
+      function _sendCommand(_x2) {
         return _sendCommand2.apply(this, arguments);
       }
       return _sendCommand;

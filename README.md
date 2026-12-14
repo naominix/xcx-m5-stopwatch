@@ -23,7 +23,7 @@ StopWatch を傾けると、その傾きやボタン操作が Scratch 側に送�
 https://naominix.github.io/xcx-m5-stopwatch/dist/m5StopWatch.mjs
 ```
 
-4. 「StopWatchに接続する」ブロックをクリックし、`M5StopWatch-Tilt` を選ぶ
+4. ブロックパレット左下のオレンジ色の接続ボタン（または「StopWatchに接続する」ブロック）をクリックし、`M5StopWatch-Tilt` を選ぶ
 
 ### ブロック
 

@@ -717,6 +717,10 @@ var translations = {
 
 var img = "data:image/png;base64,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";
 
+function _createForOfIteratorHelper(r, t) { var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (!e) { if (Array.isArray(r) || (e = _unsupportedIterableToArray(r)) || t) { e && (r = e); var _n = 0, F = function F() {}; return { s: F, n: function n() { return _n >= r.length ? { done: true } : { done: false, value: r[_n++] }; }, e: function e(r) { throw r; }, f: F }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } var o, a = true, i = false; return { s: function s() { e = e.call(r); }, n: function n() { var r = e.next(); return a = r.done, r; }, e: function e(r) { i = true, o = r; }, f: function f() { try { if (!a && null != e.return) { var r = e.return(); if (Object(r) !== r) throw TypeError("iterator result is not an object"); } } finally { if (i) throw o; } } }; }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+
 /**
  * M5 StopWatch: use an M5Stack StopWatch (C152) as a tilt
  * controller for Xcratch over Bluetooth.
@@ -751,10 +755,12 @@ var extensionURL = 'https://naominix.github.io/xcx-m5-stopwatch/dist/m5StopWatch
 
 /**
  * Decode one state packet from the firmware.
- * @param {DataView} view - notification value
+ * @param {DataView|Uint8Array} input - notification value (Web
+ * Bluetooth gives a DataView, Scratch Link gives bytes)
  * @returns {object|null} decoded state, or null for a bad packet
  */
-var decodeStatePacket = function decodeStatePacket(view) {
+var decodeStatePacket = function decodeStatePacket(input) {
+  var view = input instanceof Uint8Array ? new DataView(input.buffer, input.byteOffset, input.byteLength) : input;
   if (!view || view.byteLength < 14 || view.getUint8(0) !== 1) return null;
   var flags = view.getUint8(1);
   var battery = view.getUint8(6);
@@ -777,6 +783,391 @@ var msg = function msg(id, def) {
     description: "M5 StopWatch block: ".concat(id)
   });
 };
+
+/**
+ * Encode bytes as a base64 string with the browser-native
+ * functions. (The vm's Base64Util relies on an npm package whose
+ * browser build performs an unguarded Node Buffer check, which
+ * breaks outside Chrome.)
+ * @param {Uint8Array} bytes - the bytes to encode.
+ * @returns {string} - the base64 string.
+ */
+var bytesToBase64 = function bytesToBase64(bytes) {
+  var binary = '';
+  var _iterator = _createForOfIteratorHelper(bytes),
+    _step;
+  try {
+    for (_iterator.s(); !(_step = _iterator.n()).done;) {
+      var value = _step.value;
+      binary += String.fromCharCode(value);
+    }
+  } catch (err) {
+    _iterator.e(err);
+  } finally {
+    _iterator.f();
+  }
+  return btoa(binary);
+};
+
+/**
+ * Decode a base64 string into bytes.
+ * @param {string} base64 - the base64 string.
+ * @returns {Uint8Array} - the decoded bytes.
+ */
+var base64ToBytes = function base64ToBytes(base64) {
+  var binary = atob(base64);
+  return Uint8Array.from(binary, function (value) {
+    return value.charCodeAt(0);
+  });
+};
+
+/**
+ * @param {object} [navigatorObject] - the navigator to inspect.
+ * @returns {boolean} - whether Web Bluetooth device picking is available.
+ */
+var supportsWebBluetooth = function supportsWebBluetooth() {
+  var navigatorObject = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : typeof navigator === 'undefined' ? null : navigator;
+  return Boolean(navigatorObject && navigatorObject.bluetooth && typeof navigatorObject.bluetooth.requestDevice === 'function');
+};
+
+/**
+ * @param {*} candidate - the value to test.
+ * @returns {boolean} - whether the candidate is a Scratch Link socket
+ * class that reports compatibility with the Safari helper protocol.
+ */
+var isScratchLinkSocketClass = function isScratchLinkSocketClass(candidate) {
+  return Boolean(candidate && typeof candidate === 'function' && typeof candidate.isSafariHelperCompatible === 'function' && candidate.isSafariHelperCompatible());
+};
+
+/**
+ * Find the socket class injected by Scrub (ScratchLinkKit), if any.
+ * Scrub publishes it as Scratch.ScratchLinkSafariSocket or as the
+ * global ScratchLinkKit.Socket.
+ * @param {object} [scope] - the global scope to inspect.
+ * @returns {Function|null} - the socket class, or null when absent.
+ */
+var getScrubSocketClass = function getScrubSocketClass() {
+  var scope = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : typeof self === 'undefined' ? null : self;
+  var publishedSocket = scope && scope.Scratch && scope.Scratch.ScratchLinkSafariSocket;
+  if (isScratchLinkSocketClass(publishedSocket)) return publishedSocket;
+  try {
+    // eslint-disable-next-line no-undef
+    var injectedSocket = typeof ScratchLinkKit === 'undefined' ? null : ScratchLinkKit.Socket;
+    return isScratchLinkSocketClass(injectedSocket) ? injectedSocket : null;
+  } catch (e) {
+    return null;
+  }
+};
+
+/**
+ * How long to wait for Scrub's BLE session to acknowledge a
+ * discover request before retrying it (mirrors the Root extension).
+ * @type {number}
+ */
+var SCRUB_DISCOVERY_ACK_TIMEOUT_MS = 1000;
+
+/**
+ * How many times to retry the discover request in Scrub.
+ * @type {number}
+ */
+var SCRUB_DISCOVERY_ACK_ATTEMPTS = 30;
+
+/**
+ * A Scratch Link BLE session: a compact re-implementation of the
+ * vm's io/ble.js and its JSON-RPC layer, which a standalone
+ * extension module cannot import. It talks to a Scratch Link
+ * socket obtained from the runtime, or to the socket class Scrub
+ * injects (ScratchLinkKit), and drives the editor's connection UI
+ * through the same runtime events as the vm's own BLE class.
+ */
+var ScratchLinkSession = /*#__PURE__*/function () {
+  /**
+   * @param {Runtime} runtime - the runtime (or an isolated facade
+   * exposing constructor / emit / getScratchLinkSocket when the
+   * socket comes from Scrub).
+   * @param {object} handlers - session callbacks.
+   * @param {Function} handlers.onConnected - called once the peripheral is connected.
+   * @param {Function} handlers.onMessage - called with the base64 message of each notification.
+   * @param {Function} handlers.onReset - called when the connection is lost.
+   * @param {boolean} handlers.scrubRetry - retry discover until Scrub's session acknowledges it.
+   */
+  function ScratchLinkSession(runtime, handlers) {
+    var _this = this;
+    _classCallCheck(this, ScratchLinkSession);
+    this._runtime = runtime;
+    this._extensionId = EXTENSION_ID;
+    this._peripheralOptions = {
+      filters: [{
+        services: [SERVICE_UUID]
+      }]
+    };
+    this._onConnected = handlers.onConnected;
+    this._onMessage = handlers.onMessage;
+    this._onReset = handlers.onReset;
+    this._scrubRetry = handlers.scrubRetry;
+    this._requestID = 0;
+    this._openRequests = {};
+    this._availablePeripherals = {};
+    this._connected = false;
+    this._discoverTimeoutID = null;
+    this._scrubDiscoveryAckTimer = null;
+    this._scrubDiscoveryAttempt = 0;
+    this._socket = runtime.getScratchLinkSocket('BLE');
+    this._socket.setOnOpen(function () {
+      return _this.requestPeripheral();
+    });
+    this._socket.setOnClose(function () {
+      return _this._handleDisconnectError();
+    });
+    this._socket.setOnError(function () {
+      return _this._handleRequestError();
+    });
+    this._socket.setHandleMessage(function (json) {
+      return _this._handleMessage(json);
+    });
+    this._socket.open();
+  }
+  return _createClass(ScratchLinkSession, [{
+    key: "_emit",
+    value: function _emit(name, data) {
+      var eventName = this._runtime.constructor && this._runtime.constructor[name];
+      if (eventName) this._runtime.emit(eventName, data);
+    }
+  }, {
+    key: "_sendMessage",
+    value: function _sendMessage(json) {
+      this._socket.sendMessage(json);
+    }
+  }, {
+    key: "_sendRequest",
+    value: function _sendRequest(method, params, id) {
+      var request = {
+        jsonrpc: '2.0',
+        method: method,
+        params: params
+      };
+      if (id !== null && typeof id !== 'undefined') request.id = id;
+      this._sendMessage(request);
+    }
+  }, {
+    key: "sendRemoteRequest",
+    value: function sendRemoteRequest(method, params) {
+      var _this2 = this;
+      var requestID = this._requestID++;
+      var promise = new Promise(function (resolve, reject) {
+        _this2._openRequests[requestID] = {
+          resolve: resolve,
+          reject: reject
+        };
+      });
+      this._sendRequest(method, params, requestID);
+      return promise;
+    }
+  }, {
+    key: "_handleMessage",
+    value: function _handleMessage(json) {
+      var _this3 = this;
+      if (json.jsonrpc !== '2.0') return;
+      if (Object.prototype.hasOwnProperty.call(json, 'method')) {
+        var rawResult = this._didReceiveCall(json.method, json.params);
+        if (json.id !== null && typeof json.id !== 'undefined') {
+          Promise.resolve(rawResult).then(function (result) {
+            return _this3._sendResponse(json.id, result);
+          }, function (error) {
+            return _this3._sendResponse(json.id, null, error);
+          });
+        }
+      } else {
+        var openRequest = this._openRequests[json.id];
+        delete this._openRequests[json.id];
+        if (openRequest) {
+          if (json.error) openRequest.reject(json.error);else openRequest.resolve(json.result);
+        }
+      }
+    }
+  }, {
+    key: "_sendResponse",
+    value: function _sendResponse(id, result, error) {
+      var response = {
+        jsonrpc: '2.0',
+        id: id
+      };
+      if (error) response.error = error;else response.result = result || null;
+      this._sendMessage(response);
+    }
+  }, {
+    key: "_didReceiveCall",
+    value: function _didReceiveCall(method, params) {
+      switch (method) {
+        case 'didDiscoverPeripheral':
+          this._availablePeripherals[params.peripheralId] = params;
+          this._emit('PERIPHERAL_LIST_UPDATE', this._availablePeripherals);
+          if (this._discoverTimeoutID) {
+            clearTimeout(this._discoverTimeoutID);
+            this._discoverTimeoutID = null;
+          }
+          break;
+        case 'userDidPickPeripheral':
+          this._availablePeripherals[params.peripheralId] = params;
+          this._emit('USER_PICKED_PERIPHERAL', this._availablePeripherals);
+          if (this._discoverTimeoutID) {
+            clearTimeout(this._discoverTimeoutID);
+            this._discoverTimeoutID = null;
+          }
+          break;
+        case 'userDidNotPickPeripheral':
+          this._emit('PERIPHERAL_SCAN_TIMEOUT');
+          if (this._discoverTimeoutID) {
+            clearTimeout(this._discoverTimeoutID);
+            this._discoverTimeoutID = null;
+          }
+          break;
+        case 'characteristicDidChange':
+          if (this._onMessage) this._onMessage(params.message);
+          break;
+        case 'ping':
+          return 42;
+      }
+      return null;
+    }
+  }, {
+    key: "requestPeripheral",
+    value: function requestPeripheral() {
+      var _this4 = this;
+      this._availablePeripherals = {};
+      if (this._discoverTimeoutID) {
+        clearTimeout(this._discoverTimeoutID);
+        this._discoverTimeoutID = null;
+      }
+      if (this._scrubRetry) {
+        this._scrubDiscoveryAttempt = 0;
+        this._requestPeripheralWhenScrubIsReady();
+        return;
+      }
+      this._discoverTimeoutID = setTimeout(function () {
+        return _this4._handleDiscoverTimeout();
+      }, 15000);
+      this.sendRemoteRequest('discover', this._peripheralOptions).catch(function () {
+        return _this4._handleRequestError();
+      });
+    }
+  }, {
+    key: "_requestPeripheralWhenScrubIsReady",
+    value: function _requestPeripheralWhenScrubIsReady() {
+      var _this5 = this;
+      var requestId = this._requestID;
+      var request = this.sendRemoteRequest('discover', this._peripheralOptions);
+      var attempt = this._scrubDiscoveryAttempt++;
+      this._scrubDiscoveryAckTimer = setTimeout(function () {
+        if (!_this5._openRequests[requestId]) return;
+        delete _this5._openRequests[requestId];
+        if (attempt + 1 < SCRUB_DISCOVERY_ACK_ATTEMPTS) {
+          _this5._requestPeripheralWhenScrubIsReady();
+        } else {
+          _this5._handleRequestError(new Error('Scrub BLE session did not become ready'));
+          _this5._handleDiscoverTimeout();
+        }
+      }, SCRUB_DISCOVERY_ACK_TIMEOUT_MS);
+      request.then(function () {
+        clearTimeout(_this5._scrubDiscoveryAckTimer);
+        _this5._scrubDiscoveryAckTimer = null;
+        _this5._discoverTimeoutID = setTimeout(function () {
+          return _this5._handleDiscoverTimeout();
+        }, 15000);
+      }).catch(function () {
+        clearTimeout(_this5._scrubDiscoveryAckTimer);
+        _this5._scrubDiscoveryAckTimer = null;
+      });
+    }
+  }, {
+    key: "connectPeripheral",
+    value: function connectPeripheral(id) {
+      var _this6 = this;
+      return this.sendRemoteRequest('connect', {
+        peripheralId: id
+      }).then(function () {
+        _this6._connected = true;
+        _this6._emit('PERIPHERAL_CONNECTED');
+        if (_this6._onConnected) _this6._onConnected();
+      }).catch(function () {
+        return _this6._handleRequestError();
+      });
+    }
+  }, {
+    key: "startNotifications",
+    value: function startNotifications() {
+      var _this7 = this;
+      return this.sendRemoteRequest('startNotifications', {
+        serviceId: SERVICE_UUID,
+        characteristicId: STATE_UUID
+      }).catch(function (e) {
+        return _this7._handleDisconnectError(e);
+      });
+    }
+  }, {
+    key: "write",
+    value: function write(messageBase64) {
+      var _this8 = this;
+      return this.sendRemoteRequest('write', {
+        serviceId: SERVICE_UUID,
+        characteristicId: COMMAND_UUID,
+        message: messageBase64,
+        encoding: 'base64',
+        withResponse: false
+      }).catch(function (e) {
+        return _this8._handleDisconnectError(e);
+      });
+    }
+  }, {
+    key: "disconnect",
+    value: function disconnect() {
+      this._connected = false;
+      if (this._socket.isOpen()) this._socket.close();
+      if (this._discoverTimeoutID) {
+        clearTimeout(this._discoverTimeoutID);
+        this._discoverTimeoutID = null;
+      }
+      if (this._scrubDiscoveryAckTimer) {
+        clearTimeout(this._scrubDiscoveryAckTimer);
+        this._scrubDiscoveryAckTimer = null;
+      }
+      this._emit('PERIPHERAL_DISCONNECTED');
+    }
+  }, {
+    key: "isConnected",
+    value: function isConnected() {
+      return this._connected;
+    }
+  }, {
+    key: "_handleDisconnectError",
+    value: function _handleDisconnectError() {
+      if (!this._connected) return;
+      this.disconnect();
+      if (this._onReset) this._onReset();
+      this._emit('PERIPHERAL_CONNECTION_LOST_ERROR', {
+        message: 'Scratch lost connection to',
+        extensionId: this._extensionId
+      });
+    }
+  }, {
+    key: "_handleRequestError",
+    value: function _handleRequestError() {
+      this._emit('PERIPHERAL_REQUEST_ERROR', {
+        message: 'Scratch lost connection to',
+        extensionId: this._extensionId
+      });
+    }
+  }, {
+    key: "_handleDiscoverTimeout",
+    value: function _handleDiscoverTimeout() {
+      if (this._discoverTimeoutID) {
+        clearTimeout(this._discoverTimeoutID);
+        this._discoverTimeoutID = null;
+      }
+      this._emit('PERIPHERAL_SCAN_TIMEOUT');
+    }
+  }]);
+}();
 var ExtensionBlocks = /*#__PURE__*/function () {
   function ExtensionBlocks(runtime) {
     _classCallCheck(this, ExtensionBlocks);
@@ -788,6 +1179,7 @@ var ExtensionBlocks = /*#__PURE__*/function () {
     this._commandChar = null;
     this._connected = false;
     this._onDisconnected = this._onDisconnected.bind(this);
+    this._session = null;
 
     // Register as a peripheral so the editor shows the orange
     // connection (status) button for this extension, following
@@ -896,9 +1288,18 @@ var ExtensionBlocks = /*#__PURE__*/function () {
   }, {
     key: "scan",
     value: function scan() {
-      var _this = this;
       if (this._connected) return;
-      if (typeof navigator === 'undefined' || !navigator.bluetooth || !this.runtime || typeof this.runtime.connectPeripheral !== 'function') {
+      if (supportsWebBluetooth()) {
+        this._scanWebBluetooth();
+        return;
+      }
+      this._scanScratchLink();
+    }
+  }, {
+    key: "_scanWebBluetooth",
+    value: function _scanWebBluetooth() {
+      var _this9 = this;
+      if (!this.runtime || typeof this.runtime.connectPeripheral !== 'function') {
         this._emitPeripheralEvent('PERIPHERAL_REQUEST_ERROR', {
           message: 'Scratch lost connection to',
           extensionId: EXTENSION_ID
@@ -910,15 +1311,78 @@ var ExtensionBlocks = /*#__PURE__*/function () {
           services: [SERVICE_UUID]
         }]
       }).then(function (device) {
-        _this._device = device;
-        _this._device.addEventListener('gattserverdisconnected', _this._onDisconnected);
-        _this.runtime.connectPeripheral(EXTENSION_ID, device.id);
+        _this9._device = device;
+        _this9._device.addEventListener('gattserverdisconnected', _this9._onDisconnected);
+        _this9.runtime.connectPeripheral(EXTENSION_ID, device.id);
       }).catch(function () {
-        _this._emitPeripheralEvent('PERIPHERAL_REQUEST_ERROR', {
+        _this9._emitPeripheralEvent('PERIPHERAL_REQUEST_ERROR', {
           message: 'Scratch lost connection to',
           extensionId: EXTENSION_ID
         });
       });
+    }
+
+    /**
+     * Scan with Scratch Link (desktop Scratch Link app, or Scrub's
+     * ScratchLinkKit on iPad where Web Bluetooth is unavailable).
+     * @private
+     */
+  }, {
+    key: "_scanScratchLink",
+    value: function _scanScratchLink() {
+      var _this0 = this;
+      if (this._session) {
+        this._session.disconnect();
+        this._session = null;
+      }
+      var runtime = this.runtime;
+      var ScrubSocket = getScrubSocketClass();
+      var sessionRuntime = runtime;
+      if (ScrubSocket) {
+        if (!runtime) {
+          this._emitPeripheralEvent('PERIPHERAL_REQUEST_ERROR', {
+            message: 'Scratch lost connection to',
+            extensionId: EXTENSION_ID
+          });
+          return;
+        }
+        sessionRuntime = {
+          constructor: runtime.constructor,
+          emit: typeof runtime.emit === 'function' ? runtime.emit.bind(runtime) : function () {},
+          getScratchLinkSocket: function getScratchLinkSocket(type) {
+            return new ScrubSocket(type);
+          }
+        };
+      } else if (!runtime || typeof runtime.getScratchLinkSocket !== 'function') {
+        this._emitPeripheralEvent('PERIPHERAL_REQUEST_ERROR', {
+          message: 'Scratch lost connection to',
+          extensionId: EXTENSION_ID
+        });
+        return;
+      }
+      try {
+        this._session = new ScratchLinkSession(sessionRuntime, {
+          scrubRetry: Boolean(ScrubSocket),
+          onConnected: function onConnected() {
+            _this0._connected = true;
+            if (_this0._session) _this0._session.startNotifications();
+          },
+          onMessage: function onMessage(base64) {
+            var decoded = decodeStatePacket(base64ToBytes(base64));
+            if (decoded) _this0._state = decoded;
+          },
+          onReset: function onReset() {
+            _this0._connected = false;
+            _this0._session = null;
+          }
+        });
+      } catch (e) {
+        this._session = null;
+        this._emitPeripheralEvent('PERIPHERAL_REQUEST_ERROR', {
+          message: 'Scratch lost connection to',
+          extensionId: EXTENSION_ID
+        });
+      }
     }
 
     /**
@@ -931,7 +1395,7 @@ var ExtensionBlocks = /*#__PURE__*/function () {
     key: "connect",
     value: (function () {
       var _connect = _asyncToGenerator(/*#__PURE__*/_regeneratorRuntime.mark(function _callee(id) {
-        var _this2 = this;
+        var _this1 = this;
         var server, service, stateChar, _t;
         return _regeneratorRuntime.wrap(function (_context) {
           while (1) switch (_context.prev = _context.next) {
@@ -942,57 +1406,68 @@ var ExtensionBlocks = /*#__PURE__*/function () {
               }
               return _context.abrupt("return");
             case 1:
-              if (!(typeof navigator === 'undefined' || !navigator.bluetooth)) {
+              if (!this._session) {
                 _context.next = 2;
                 break;
               }
-              throw new Error('Web Bluetooth is not available in this browser');
+              this._session.connectPeripheral(id);
+              return _context.abrupt("return");
             case 2:
-              _context.prev = 2;
-              if (this._device) {
-                _context.next = 4;
+              if (supportsWebBluetooth()) {
+                _context.next = 3;
                 break;
               }
-              _context.next = 3;
+              // Connect block in an environment without Web Bluetooth
+              // (e.g. Scrub): start a Scratch Link scan instead; the
+              // editor's connection UI lists the discovered devices.
+              this._scanScratchLink();
+              return _context.abrupt("return");
+            case 3:
+              _context.prev = 3;
+              if (this._device) {
+                _context.next = 5;
+                break;
+              }
+              _context.next = 4;
               return navigator.bluetooth.requestDevice({
                 filters: [{
                   services: [SERVICE_UUID]
                 }]
               });
-            case 3:
+            case 4:
               this._device = _context.sent;
               this._device.addEventListener('gattserverdisconnected', this._onDisconnected);
-            case 4:
-              _context.next = 5;
-              return this._device.gatt.connect();
             case 5:
-              server = _context.sent;
               _context.next = 6;
-              return server.getPrimaryService(SERVICE_UUID);
+              return this._device.gatt.connect();
             case 6:
-              service = _context.sent;
+              server = _context.sent;
               _context.next = 7;
-              return service.getCharacteristic(STATE_UUID);
+              return server.getPrimaryService(SERVICE_UUID);
             case 7:
-              stateChar = _context.sent;
+              service = _context.sent;
               _context.next = 8;
-              return service.getCharacteristic(COMMAND_UUID);
+              return service.getCharacteristic(STATE_UUID);
             case 8:
+              stateChar = _context.sent;
+              _context.next = 9;
+              return service.getCharacteristic(COMMAND_UUID);
+            case 9:
               this._commandChar = _context.sent;
               stateChar.addEventListener('characteristicvaluechanged', function (event) {
                 var decoded = decodeStatePacket(event.target.value);
-                if (decoded) _this2._state = decoded;
+                if (decoded) _this1._state = decoded;
               });
-              _context.next = 9;
+              _context.next = 10;
               return stateChar.startNotifications();
-            case 9:
+            case 10:
               this._connected = true;
               this._emitPeripheralEvent('PERIPHERAL_CONNECTED');
-              _context.next = 11;
+              _context.next = 12;
               break;
-            case 10:
-              _context.prev = 10;
-              _t = _context["catch"](2);
+            case 11:
+              _context.prev = 11;
+              _t = _context["catch"](3);
               this._connected = false;
               this._commandChar = null;
               this._emitPeripheralEvent('PERIPHERAL_REQUEST_ERROR', {
@@ -1000,15 +1475,15 @@ var ExtensionBlocks = /*#__PURE__*/function () {
                 extensionId: EXTENSION_ID
               });
               if (id) {
-                _context.next = 11;
+                _context.next = 12;
                 break;
               }
               throw _t;
-            case 11:
+            case 12:
             case "end":
               return _context.stop();
           }
-        }, _callee, this, [[2, 10]]);
+        }, _callee, this, [[3, 11]]);
       }));
       function connect(_x) {
         return _connect.apply(this, arguments);
@@ -1018,6 +1493,15 @@ var ExtensionBlocks = /*#__PURE__*/function () {
   }, {
     key: "disconnect",
     value: function disconnect() {
+      if (this._session) {
+        var session = this._session;
+        this._session = null;
+        this._connected = false;
+        this._state.buttonA = false;
+        this._state.buttonB = false;
+        session.disconnect();
+        return;
+      }
       var wasConnected = this._connected;
       this._connected = false;
       this._commandChar = null;
@@ -1095,15 +1579,30 @@ var ExtensionBlocks = /*#__PURE__*/function () {
         return _regeneratorRuntime.wrap(function (_context2) {
           while (1) switch (_context2.prev = _context2.next) {
             case 0:
-              if (!(!this._connected || !this._commandChar)) {
+              if (this._connected) {
                 _context2.next = 1;
                 break;
               }
               return _context2.abrupt("return");
             case 1:
+              if (!this._session) {
+                _context2.next = 3;
+                break;
+              }
               _context2.next = 2;
-              return this._commandChar.writeValueWithoutResponse(new Uint8Array(bytes));
+              return this._session.write(bytesToBase64(new Uint8Array(bytes)));
             case 2:
+              return _context2.abrupt("return");
+            case 3:
+              if (this._commandChar) {
+                _context2.next = 4;
+                break;
+              }
+              return _context2.abrupt("return");
+            case 4:
+              _context2.next = 5;
+              return this._commandChar.writeValueWithoutResponse(new Uint8Array(bytes));
+            case 5:
             case "end":
               return _context2.stop();
           }

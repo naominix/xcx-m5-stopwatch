@@ -10,7 +10,7 @@ StopWatch を傾けると、その傾きやボタン操作が Scratch 側に送�
   - ボタン B で現在の姿勢を水平（ゼロ点）に設定
   - Scratch 側からの振動・ゼロ点設定コマンドを受信
 - **Xcratch 拡張**: `src/`（ビルド成果物は `dist/m5StopWatch.mjs`）
-  - 接続は Web Bluetooth（Chrome / Edge）。Scratch Link 経由（Scrub / iPad）は今後対応予定
+  - 接続は環境で自動切替: Web Bluetooth がある環境（Chrome / Edge）では Web Bluetooth、それ以外（Scrub / iPad、デスクトップ版 Scratch Link）では Scratch Link 経由
 - **テストページ**: `test.html`（Xcratch を介さず Chrome から直接つないで値を確認）
 
 ## Xcratch での使い方

@@ -38,7 +38,7 @@ const entry = {
         })} (${version})`;
     },
     tags: [],
-    featured: false,
+    featured: true,
     disabled: false,
     bluetoothRequired: true,
     internetConnectionRequired: false,

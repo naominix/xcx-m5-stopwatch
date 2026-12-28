@@ -1101,8 +1101,8 @@ var ScratchLinkSession = /*#__PURE__*/function () {
         peripheralId: id
       }).then(function () {
         _this6._connected = true;
-        _this6._emit('PERIPHERAL_CONNECTED');
         if (_this6._onConnected) _this6._onConnected();
+        _this6._emit('PERIPHERAL_CONNECTED');
       }).catch(function () {
         return _this6._handleRequestError();
       });
@@ -1559,7 +1559,7 @@ var ExtensionBlocks = /*#__PURE__*/function () {
   }, {
     key: "isConnected",
     value: function isConnected() {
-      return this._connected;
+      return this._connected || Boolean(this._session && this._session.isConnected());
     }
   }, {
     key: "pitch",

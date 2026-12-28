@@ -60,6 +60,9 @@ static float pitchZero = 0.0f;
 static float rollZero = 0.0f;
 static float accelX = 0.0f, accelY = 0.0f, accelZ = 0.0f;
 static uint8_t seq = 0;
+static bool touchActive = false;
+static int16_t touchPointX = 0;
+static int16_t touchPointY = 0;
 
 class ServerCallbacks : public BLEServerCallbacks {
     void onConnect(BLEServer *server) override {
@@ -113,18 +116,11 @@ static void sendState() {
     if (!bleConnected || stateChar == nullptr) return;
     uint8_t packet[18];
     packet[0] = 1;
-    // Touch (CST820B via M5Unified): first touch point only.
-    int16_t touchX = 0;
-    int16_t touchY = 0;
-    bool touching = false;
-    if (M5.Touch.getCount() > 0) {
-        auto detail = M5.Touch.getDetail(0);
-        if (detail.isPressed()) {
-            touching = true;
-            touchX = static_cast<int16_t>(detail.x);
-            touchY = static_cast<int16_t>(detail.y);
-        }
-    }
+    // Touch state is cached in loop(); reading it here would add
+    // work that only happens while connected.
+    const bool touching = touchActive;
+    const int16_t touchX = touchPointX;
+    const int16_t touchY = touchPointY;
     packet[1] = (M5.BtnA.isPressed() ? 0x01 : 0x00) |
                 (M5.BtnB.isPressed() ? 0x02 : 0x00) |
                 (touching ? 0x04 : 0x00);
@@ -293,6 +289,19 @@ void setup() {
 void loop() {
     M5.update();
 
+    // Cache the first touch point (CST820B via M5Unified).
+    touchActive = false;
+    touchPointX = 0;
+    touchPointY = 0;
+    if (M5.Touch.getCount() > 0) {
+        auto detail = M5.Touch.getDetail(0);
+        if (detail.isPressed()) {
+            touchActive = true;
+            touchPointX = static_cast<int16_t>(detail.x);
+            touchPointY = static_cast<int16_t>(detail.y);
+        }
+    }
+
     if (M5.Imu.update()) {
         auto data = M5.Imu.getImuData();
         // Light smoothing so the dot and the motor command stay calm.
@@ -321,7 +330,9 @@ void loop() {
     }
 
     static uint32_t lastNotifyMs = 0;
-    if (millis() - lastNotifyMs >= 50) {  // 20 Hz
+    if (millis() - lastNotifyMs >= 100) {  // 10 Hz: 20 Hz notify
+        // backpressured the loop via Scratch Link on iPad and the
+        // screen turned jerky after a while (2026-12-28)
         lastNotifyMs = millis();
         sendState();
     }

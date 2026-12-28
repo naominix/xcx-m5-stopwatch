@@ -321,8 +321,8 @@ class ScratchLinkSession {
     connectPeripheral (id) {
         return this.sendRemoteRequest('connect', {peripheralId: id}).then(() => {
             this._connected = true;
-            this._emit('PERIPHERAL_CONNECTED');
             if (this._onConnected) this._onConnected();
+            this._emit('PERIPHERAL_CONNECTED');
         }).catch(() => this._handleRequestError());
     }
 
@@ -668,7 +668,7 @@ class ExtensionBlocks {
         });
     }
 
-    isConnected () { return this._connected; }
+    isConnected () { return this._connected || Boolean(this._session && this._session.isConnected()); }
     pitch () { return this._state.pitch; }
     roll () { return this._state.roll; }
     buttonA () { return this._connected && this._state.buttonA; }

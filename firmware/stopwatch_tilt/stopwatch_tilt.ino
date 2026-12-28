@@ -11,9 +11,9 @@
 //   State (notify) 9f2a0002-4c1d-4b6a-9c2e-5d8f0a1b2c3d
 //   Command (write)9f2a0003-4c1d-4b6a-9c2e-5d8f0a1b2c3d
 //
-// State packet (14 bytes, little-endian):
+// State packet (18 bytes, little-endian):
 //   [0]    version (=1)
-//   [1]    flags: bit0=BtnA, bit1=BtnB
+//   [1]    flags: bit0=BtnA, bit1=BtnB, bit2=touching
 //   [2..3] pitch, int16, 0.1 degree units (after zero calibration)
 //   [4..5] roll,  int16, 0.1 degree units (after zero calibration)
 //   [6]    battery level 0-100 (255 = unknown)
@@ -21,6 +21,8 @@
 //   [8..9]   accel x, int16, milli-g
 //   [10..11] accel y, int16, milli-g
 //   [12..13] accel z, int16, milli-g
+//   [14..15] touch x, int16, pixels (0 when not touching)
+//   [16..17] touch y, int16, pixels (0 when not touching)
 //
 // Command packet:
 //   [0x01, durationMs lo, durationMs hi, strength]  vibrate
@@ -109,10 +111,23 @@ static int16_t clampInt16(long v) {
 
 static void sendState() {
     if (!bleConnected || stateChar == nullptr) return;
-    uint8_t packet[14];
+    uint8_t packet[18];
     packet[0] = 1;
+    // Touch (CST820B via M5Unified): first touch point only.
+    int16_t touchX = 0;
+    int16_t touchY = 0;
+    bool touching = false;
+    if (M5.Touch.getCount() > 0) {
+        auto detail = M5.Touch.getDetail(0);
+        if (detail.isPressed()) {
+            touching = true;
+            touchX = static_cast<int16_t>(detail.x);
+            touchY = static_cast<int16_t>(detail.y);
+        }
+    }
     packet[1] = (M5.BtnA.isPressed() ? 0x01 : 0x00) |
-                (M5.BtnB.isPressed() ? 0x02 : 0x00);
+                (M5.BtnB.isPressed() ? 0x02 : 0x00) |
+                (touching ? 0x04 : 0x00);
     putInt16(packet, 2, clampInt16(lroundf((pitchDeg - pitchZero) * 10.0f)));
     putInt16(packet, 4, clampInt16(lroundf((rollDeg - rollZero) * 10.0f)));
     // getBatteryLevel() is an I2C transaction to the PMIC; doing
@@ -128,6 +143,8 @@ static void sendState() {
     putInt16(packet, 8, clampInt16(lroundf(accelX * 1000.0f)));
     putInt16(packet, 10, clampInt16(lroundf(accelY * 1000.0f)));
     putInt16(packet, 12, clampInt16(lroundf(accelZ * 1000.0f)));
+    putInt16(packet, 14, touchX);
+    putInt16(packet, 16, touchY);
     stateChar->setValue(packet, sizeof(packet));
     stateChar->notify();
 }

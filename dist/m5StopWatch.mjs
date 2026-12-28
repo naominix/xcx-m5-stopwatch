@@ -676,7 +676,10 @@ var en = {
 	"m5StopWatch.battery": "battery (%)",
 	"m5StopWatch.accelX": "acceleration X (g)",
 	"m5StopWatch.accelY": "acceleration Y (g)",
-	"m5StopWatch.accelZ": "acceleration Z (g)"
+	"m5StopWatch.accelZ": "acceleration Z (g)",
+	"m5StopWatch.touching": "screen touched?",
+	"m5StopWatch.touchX": "touch X",
+	"m5StopWatch.touchY": "touch Y"
 };
 var ja = {
 	"m5StopWatch.name": "M5 StopWatch",
@@ -692,7 +695,10 @@ var ja = {
 	"m5StopWatch.battery": "バッテリー残量（%）",
 	"m5StopWatch.accelX": "加速度X（g）",
 	"m5StopWatch.accelY": "加速度Y（g）",
-	"m5StopWatch.accelZ": "加速度Z（g）"
+	"m5StopWatch.accelZ": "加速度Z（g）",
+	"m5StopWatch.touching": "画面に触れている",
+	"m5StopWatch.touchX": "タッチしたX座標",
+	"m5StopWatch.touchY": "タッチしたY座標"
 };
 var translations = {
 	en: en,
@@ -711,7 +717,10 @@ var translations = {
 	"m5StopWatch.battery": "バッテリーざんりょう（%）",
 	"m5StopWatch.accelX": "かそくどX（g）",
 	"m5StopWatch.accelY": "かそくどY（g）",
-	"m5StopWatch.accelZ": "かそくどZ（g）"
+	"m5StopWatch.accelZ": "かそくどZ（g）",
+	"m5StopWatch.touching": "がめんにふれている",
+	"m5StopWatch.touchX": "タッチしたXざひょう",
+	"m5StopWatch.touchY": "タッチしたYざひょう"
 }
 };
 
@@ -730,11 +739,13 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
  * pattern as the iRobot Root and Scratch2Maqueen extensions.
  *
  * Firmware: firmware/stopwatch_tilt/stopwatch_tilt.ino in this repo.
- * State packet (14 bytes, little-endian):
- *   [0] version, [1] flags (bit0=BtnA, bit1=BtnB),
+ * State packet (18 bytes, little-endian; older 14-byte packets
+ * without touch fields are also accepted):
+ *   [0] version, [1] flags (bit0=BtnA, bit1=BtnB, bit2=touching),
  *   [2..3] pitch int16 (0.1 deg), [4..5] roll int16 (0.1 deg),
  *   [6] battery 0-100 (255=unknown), [7] sequence,
- *   [8..13] accel x/y/z int16 (milli-g)
+ *   [8..13] accel x/y/z int16 (milli-g),
+ *   [14..15] touch x int16 (pixels), [16..17] touch y int16
  */
 
 var formatMessage = function formatMessage(messageData) {
@@ -773,7 +784,10 @@ var decodeStatePacket = function decodeStatePacket(input) {
     sequence: view.getUint8(7),
     accelX: view.getInt16(8, true) / 1000,
     accelY: view.getInt16(10, true) / 1000,
-    accelZ: view.getInt16(12, true) / 1000
+    accelZ: view.getInt16(12, true) / 1000,
+    touching: Boolean(flags & 0x04),
+    touchX: view.byteLength >= 18 ? view.getInt16(14, true) : 0,
+    touchY: view.byteLength >= 18 ? view.getInt16(16, true) : 0
   };
 };
 var msg = function msg(id, def) {
@@ -1197,7 +1211,10 @@ var ExtensionBlocks = /*#__PURE__*/function () {
       sequence: 0,
       accelX: 0,
       accelY: 0,
-      accelZ: 0
+      accelZ: 0,
+      touching: false,
+      touchX: 0,
+      touchY: 0
     };
   }
   return _createClass(ExtensionBlocks, [{
@@ -1238,6 +1255,18 @@ var ExtensionBlocks = /*#__PURE__*/function () {
           opcode: 'buttonB',
           blockType: BlockType.BOOLEAN,
           text: msg('buttonB', 'button B pressed?')
+        }, {
+          opcode: 'touching',
+          blockType: BlockType.BOOLEAN,
+          text: msg('touching', 'screen touched?')
+        }, {
+          opcode: 'touchX',
+          blockType: BlockType.REPORTER,
+          text: msg('touchX', 'touch X')
+        }, {
+          opcode: 'touchY',
+          blockType: BlockType.REPORTER,
+          text: msg('touchY', 'touch Y')
         }, '---', {
           opcode: 'calibrate',
           blockType: BlockType.COMMAND,
@@ -1571,6 +1600,21 @@ var ExtensionBlocks = /*#__PURE__*/function () {
     key: "accelZ",
     value: function accelZ() {
       return this._state.accelZ;
+    }
+  }, {
+    key: "touching",
+    value: function touching() {
+      return this._connected && this._state.touching;
+    }
+  }, {
+    key: "touchX",
+    value: function touchX() {
+      return this._state.touchX;
+    }
+  }, {
+    key: "touchY",
+    value: function touchY() {
+      return this._state.touchY;
     }
   }, {
     key: "_sendCommand",

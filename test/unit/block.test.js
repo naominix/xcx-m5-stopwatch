@@ -39,6 +39,19 @@ describe("decodeStatePacket", () => {
         expect(s.accelZ).toBeCloseTo(1.0);
     });
 
+    test("decodes touch fields from an 18-byte packet", () => {
+        const buf = new ArrayBuffer(18);
+        const v = new DataView(buf);
+        v.setUint8(0, 1);
+        v.setUint8(1, 0x04);
+        v.setInt16(14, 234, true);
+        v.setInt16(16, 123, true);
+        const s = decodeStatePacket(v);
+        expect(s.touching).toBe(true);
+        expect(s.touchX).toBe(234);
+        expect(s.touchY).toBe(123);
+    });
+
     test("rejects a bad packet", () => {
         expect(decodeStatePacket(new DataView(new ArrayBuffer(4)))).toBeNull();
     });

@@ -12,11 +12,13 @@ import blockIcon from './block-icon.png';
  * pattern as the iRobot Root and Scratch2Maqueen extensions.
  *
  * Firmware: firmware/stopwatch_tilt/stopwatch_tilt.ino in this repo.
- * State packet (14 bytes, little-endian):
- *   [0] version, [1] flags (bit0=BtnA, bit1=BtnB),
+ * State packet (18 bytes, little-endian; older 14-byte packets
+ * without touch fields are also accepted):
+ *   [0] version, [1] flags (bit0=BtnA, bit1=BtnB, bit2=touching),
  *   [2..3] pitch int16 (0.1 deg), [4..5] roll int16 (0.1 deg),
  *   [6] battery 0-100 (255=unknown), [7] sequence,
- *   [8..13] accel x/y/z int16 (milli-g)
+ *   [8..13] accel x/y/z int16 (milli-g),
+ *   [14..15] touch x int16 (pixels), [16..17] touch y int16
  */
 
 let formatMessage = messageData => messageData.default;
@@ -60,7 +62,10 @@ const decodeStatePacket = input => {
         sequence: view.getUint8(7),
         accelX: view.getInt16(8, true) / 1000,
         accelY: view.getInt16(10, true) / 1000,
-        accelZ: view.getInt16(12, true) / 1000
+        accelZ: view.getInt16(12, true) / 1000,
+        touching: Boolean(flags & 0x04),
+        touchX: view.byteLength >= 18 ? view.getInt16(14, true) : 0,
+        touchY: view.byteLength >= 18 ? view.getInt16(16, true) : 0
     };
 };
 
@@ -425,7 +430,8 @@ class ExtensionBlocks {
         this._state = {
             buttonA: false, buttonB: false,
             pitch: 0, roll: 0, battery: -1, sequence: 0,
-            accelX: 0, accelY: 0, accelZ: 0
+            accelX: 0, accelY: 0, accelZ: 0,
+            touching: false, touchX: 0, touchY: 0
         };
     }
 
@@ -453,6 +459,12 @@ class ExtensionBlocks {
                     text: msg('buttonA', 'button A pressed?')},
                 {opcode: 'buttonB', blockType: BlockType.BOOLEAN,
                     text: msg('buttonB', 'button B pressed?')},
+                {opcode: 'touching', blockType: BlockType.BOOLEAN,
+                    text: msg('touching', 'screen touched?')},
+                {opcode: 'touchX', blockType: BlockType.REPORTER,
+                    text: msg('touchX', 'touch X')},
+                {opcode: 'touchY', blockType: BlockType.REPORTER,
+                    text: msg('touchY', 'touch Y')},
                 '---',
                 {opcode: 'calibrate', blockType: BlockType.COMMAND,
                     text: msg('calibrate', 'set current posture as level')},
@@ -665,6 +677,9 @@ class ExtensionBlocks {
     accelX () { return this._state.accelX; }
     accelY () { return this._state.accelY; }
     accelZ () { return this._state.accelZ; }
+    touching () { return this._connected && this._state.touching; }
+    touchX () { return this._state.touchX; }
+    touchY () { return this._state.touchY; }
 
     async _sendCommand (bytes) {
         if (!this._connected) return;

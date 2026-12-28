@@ -13,7 +13,10 @@
     "m5StopWatch.battery": "battery (%)",
     "m5StopWatch.accelX": "acceleration X (g)",
     "m5StopWatch.accelY": "acceleration Y (g)",
-    "m5StopWatch.accelZ": "acceleration Z (g)"
+    "m5StopWatch.accelZ": "acceleration Z (g)",
+    "m5StopWatch.touching": "screen touched?",
+    "m5StopWatch.touchX": "touch X",
+    "m5StopWatch.touchY": "touch Y"
   },
   "ja": {
     "m5StopWatch.name": "M5 StopWatch",
@@ -29,7 +32,10 @@
     "m5StopWatch.battery": "バッテリー残量（%）",
     "m5StopWatch.accelX": "加速度X（g）",
     "m5StopWatch.accelY": "加速度Y（g）",
-    "m5StopWatch.accelZ": "加速度Z（g）"
+    "m5StopWatch.accelZ": "加速度Z（g）",
+    "m5StopWatch.touching": "画面に触れている",
+    "m5StopWatch.touchX": "タッチしたX座標",
+    "m5StopWatch.touchY": "タッチしたY座標"
   },
   "ja-Hira": {
     "m5StopWatch.name": "M5 StopWatch",
@@ -45,6 +51,9 @@
     "m5StopWatch.battery": "バッテリーざんりょう（%）",
     "m5StopWatch.accelX": "かそくどX（g）",
     "m5StopWatch.accelY": "かそくどY（g）",
-    "m5StopWatch.accelZ": "かそくどZ（g）"
+    "m5StopWatch.accelZ": "かそくどZ（g）",
+    "m5StopWatch.touching": "がめんにふれている",
+    "m5StopWatch.touchX": "タッチしたXざひょう",
+    "m5StopWatch.touchY": "タッチしたYざひょう"
   }
 }

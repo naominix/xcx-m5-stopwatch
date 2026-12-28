@@ -1,6 +1,6 @@
 {
   "name": "xcx-m5-stopwatch",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "extension for Xcratch",
   "extensionId": "m5StopWatch",
   "scripts": {

@@ -197,6 +197,14 @@ static void drawScreen() {
     int dotX = cx + static_cast<int>(dotSmoothX);
     int dotY = cy + static_cast<int>(dotSmoothY);
 
+    // Skip redraws for sub-pixel jitter: every QSPI transfer
+    // contends with BLE, and redrawing on IMU noise alone made
+    // the screen crawl to a near-freeze while connected
+    // (2026-12-28; loop and BLE stayed alive).
+    if (prevDotX >= 0 && abs(dotX - prevDotX) < 3 && abs(dotY - prevDotY) < 3) {
+        dotX = prevDotX;
+        dotY = prevDotY;
+    }
     if (prevDotX >= 0 && (prevDotX != dotX || prevDotY != dotY)) {
         // Erase old dot and repair guides, clipped to its box.
         d.setClipRect(prevDotX - 20, prevDotY - 20, 40, 40);
@@ -205,7 +213,11 @@ static void drawScreen() {
         d.clearClipRect();
     }
     uint16_t dotColor = M5.BtnA.isPressed() ? TFT_GREEN : TFT_ORANGE;
-    d.fillCircle(dotX, dotY, 18, dotColor);
+    static uint16_t prevDotColor = 0;
+    if (prevDotX < 0 || dotX != prevDotX || dotY != prevDotY || dotColor != prevDotColor) {
+        d.fillCircle(dotX, dotY, 18, dotColor);
+        prevDotColor = dotColor;
+    }
     prevDotX = dotX;
     prevDotY = dotY;
 
@@ -338,7 +350,7 @@ void loop() {
     }
 
     static uint32_t lastDrawMs = 0;
-    if (millis() - lastDrawMs >= 16) {  // ~60 fps
+    if (millis() - lastDrawMs >= 50) {  // 20 fps is plenty for the dot
         lastDrawMs = millis();
         drawScreen();
     }

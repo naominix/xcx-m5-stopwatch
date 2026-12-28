@@ -299,22 +299,33 @@ void setup() {
 }
 
 void loop() {
-    M5.update();
+    // M5.update() polls the CST820B touch controller over I2C.
+    // Calling it every loop iteration (~1 kHz) was fine until the
+    // first touch, after which the controller keeps reporting and
+    // the I2C polling starved the display (screen crawled while
+    // loop/BLE stayed alive, 2026-12-28). 50 Hz is plenty for
+    // buttons, IMU and touch alike.
+    static uint32_t lastUpdateMs = 0;
+    const bool doUpdate = millis() - lastUpdateMs >= 20;
+    if (doUpdate) {
+        lastUpdateMs = millis();
+        M5.update();
 
-    // Cache the first touch point (CST820B via M5Unified).
-    touchActive = false;
-    touchPointX = 0;
-    touchPointY = 0;
-    if (M5.Touch.getCount() > 0) {
-        auto detail = M5.Touch.getDetail(0);
-        if (detail.isPressed()) {
-            touchActive = true;
-            touchPointX = static_cast<int16_t>(detail.x);
-            touchPointY = static_cast<int16_t>(detail.y);
+        // Cache the first touch point (CST820B via M5Unified).
+        touchActive = false;
+        touchPointX = 0;
+        touchPointY = 0;
+        if (M5.Touch.getCount() > 0) {
+            auto detail = M5.Touch.getDetail(0);
+            if (detail.isPressed()) {
+                touchActive = true;
+                touchPointX = static_cast<int16_t>(detail.x);
+                touchPointY = static_cast<int16_t>(detail.y);
+            }
         }
     }
 
-    if (M5.Imu.update()) {
+    if (doUpdate && M5.Imu.update()) {
         auto data = M5.Imu.getImuData();
         // Light smoothing so the dot and the motor command stay calm.
         const float alpha = 0.5f;
@@ -324,7 +335,7 @@ void loop() {
         computePitchRoll(accelX, accelY, accelZ, pitchDeg, rollDeg);
     }
 
-    if (M5.BtnB.wasPressed() || calibrateRequested) {
+    if ((doUpdate && M5.BtnB.wasPressed()) || calibrateRequested) {
         calibrateRequested = false;
         pitchZero = pitchDeg;
         rollZero = rollDeg;
